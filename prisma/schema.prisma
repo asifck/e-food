@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+
+  carts Cart[]
+}
+
+model Foods {
+  id          Int      @id @default(autoincrement())
+  name        String
+  imagePath   Json?
+  price       Json?
+  description String?
+  info        String?
+  categoryId  Int
+  createdAt   DateTime @default(now())
+
+  Category  Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  cartItems CartItem[] // just relation (no new column)
+}
+
+model Cart {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  status    String   @default("active")
+  createdAt DateTime @default(now())
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
+}
+model Category{
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  Foods Foods[]
+}
+
+model CartItem {
+  id       Int     @id @default(autoincrement())
+  cartId   Int
+  foodId   Int
+  quantity Int     @default(1)
+  notes    String?
+
+  cart Cart  @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  food Foods @relation(fields: [foodId], references: [id], onDelete: Cascade)
+}

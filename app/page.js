@@ -1,103 +1,109 @@
+
 import Image from "next/image";
+import hero from "../public/hero.png";
+import { use } from "react";
+import { PrismaClient } from '@prisma/client'
+const prisma = new PrismaClient();
 
-export default function Home() {
+export default async function Home() {
+  const foods = await prisma.foods.findMany({ orderBy: { createdAt: 'desc' } })
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="font-sans min-h-screen ">
+      <section
+        className="flex flex-col items-center justify-center text-center py-16 px-4 relative"
+        style={{
+          backgroundImage: `url(${hero.src})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div className="bg-opacity-80 rounded-xl p-8 shadow-lg max-w-2xl mx-auto">
+          <h1
+            className="text-5xl sm:text-6xl font-extrabold text-pink-600 mb-4 animate-fade-in-down"
+            style={{ animationDelay: "0.1s", animationFillMode: "both" }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Fast & Fresh Food Delivery
+          </h1>
+          <p
+            className="text-lg sm:text-2xl text-gray-100 mb-8 rounded px-4 py-2 shadow-lg animate-fade-in"
+            style={{ animationDelay: "0.3s", animationFillMode: "both" }}
           >
-            Read our docs
+            Order delicious meals from top restaurants and get them delivered to your doorstep in minutes. Enjoy convenience, variety, and great taste—online!
+          </p>
+          <a href="/foodlist"
+            className="bg-pink-500 hover:bg-pink-600 text-white font-semibold px-8 py-3 rounded shadow transition animate-fade-in-up"
+            style={{ animationDelay: "0.5s", animationFillMode: "both" }}>
+          
+            Order Now
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section className="py-16 px-4 ">
+        <h2 className="text-3xl font-bold text-center text-pink-500 mb-8 animate-fade-in-down" style={{ animationDelay: "0.1s", animationFillMode: "both" }}>
+          How Food Delivery Works
+        </h2>
+        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div className="flex flex-col items-center">
+            <div className="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4">
+              <span className="text-pink-500 text-2xl font-bold">1</span>
+            </div>
+            <h3 className="font-semibold mt-2 mb-2 animate-fade-in-down" style={{ animationDelay: "0.2s", animationFillMode: "both" }}>Browse & Select</h3>
+            <p className="text-gray-600 text-center animate-fade-in" style={{ animationDelay: "0.3s", animationFillMode: "both" }}>
+              Explore top restaurants and choose your favorite dishes from our menu.
+            </p>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4">
+              <span className="text-pink-500 text-2xl font-bold">2</span>
+            </div>
+            <h3 className="font-semibold mt-2 mb-2 animate-fade-in-down" style={{ animationDelay: "0.2s", animationFillMode: "both" }}>Place Your Order</h3>
+            <p className="text-gray-600 text-center animate-fade-in" style={{ animationDelay: "0.3s", animationFillMode: "both" }}>
+              Add items to your cart, enter delivery details, and confirm your order securely.
+            </p>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4">
+              <span className="text-pink-500 text-2xl font-bold">3</span>
+            </div>
+            <h3 className="font-semibold mt-2 mb-2 animate-fade-in-down" style={{ animationDelay: "0.2s", animationFillMode: "both" }}>Track & Enjoy</h3>
+            <p className="text-gray-600 text-center animate-fade-in" style={{ animationDelay: "0.3s", animationFillMode: "both" }}>
+              Track your delivery in real-time and enjoy fresh food at your doorstep.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="py-16 px-4">
+        <h2 className="text-3xl font-bold text-center text-pink-500 mb-8 animate-fade-in-down" style={{ animationDelay: "0.1s", animationFillMode: "both" }}>
+          Featured Dishes
+        </h2>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
+          {foods.slice(0, 3).map((food, idx) => (
+
+            <div key={food.id} className="rounded-lg shadow p-4 flex flex-col items-center border border-pink-500 animate-fade-in-up" style={{ animationDelay: `${0.2 + idx * 0.1}s`, animationFillMode: "both" }}>
+              {console.log(food)}
+              <img src={food.imagePath.path} alt={food.name} width={120} height={120} className="rounded" />
+              <h4 className="font-semibold mt-4">{food.name}</h4>
+              <p className="text-gray-600 text-center text-sm mt-2">{food.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="py-16 px-4 ">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-pink-500 mb-4 animate-fade-in-down" style={{ animationDelay: "0.1s", animationFillMode: "both" }}>
+            Why Choose QuickBite?
+          </h2>
+          <p className="text-gray-600 mb-8 animate-fade-in" style={{ animationDelay: "0.3s", animationFillMode: "both" }}>
+          QuickBite delivers your favorite meals fast, fresh, and hassle-free. Enjoy a curated menu, reliable service, and real-time tracking—making every meal convenient and delicious.E-Gift makes gifting effortless and joyful. With instant delivery, a wide selection, and a seamless experience, you can make every occasion special.
+          </p>
+          <a href="foodlist" className="bg-pink-500 hover:bg-pink-600 text-white font-semibold px-8 py-3 rounded shadow transition animate-fade-in-up" style={{ animationDelay: "0.5s", animationFillMode: "both" }}>
+            Start Order Now
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }
